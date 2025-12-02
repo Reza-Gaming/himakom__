@@ -108,7 +108,7 @@
                             <td class="px-4 py-3">
                                 <?php if($event->image): ?>
                                     <div class="event-image-container">
-                                        <img src="<?php echo e(asset('uploads/'.$event->image)); ?>" 
+                                        <img src="<?php echo e(asset('uploads/'.(str_contains($event->image, 'events/') ? $event->image : 'events/'.basename($event->image)))); ?>" 
                                              class="event-thumbnail rounded-3 shadow-sm" 
                                              alt="<?php echo e($event->title); ?>"
                                              data-bs-toggle="modal" 
@@ -125,7 +125,7 @@
                                                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                                                 </div>
                                                 <div class="modal-body p-0">
-                                                    <img src="<?php echo e(asset('uploads/'.$event->image)); ?>" 
+                                                    <img src="<?php echo e(asset('uploads/'.(str_contains($event->image, 'events/') ? $event->image : 'events/'.basename($event->image)))); ?>" 
                                                          class="img-fluid w-100" 
                                                          alt="<?php echo e($event->title); ?>">
                                                 </div>
